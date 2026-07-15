@@ -31,4 +31,16 @@ public class PostsController : ControllerBase {
 
         return post;
     }
+
+    // Post /posts/
+    [HttpPost]
+    public IActionResult CreatePost(CreatePostDto request) {
+        var result = _postService.CreatePost(request);
+
+        if (!result.Success) {
+            return BadRequest(new { errors = result.Errors });
+        }
+
+        return StatusCode(StatusCodes.Status201Created, new { post = result.Post });
+    }
 }
